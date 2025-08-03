@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Result</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="leaderboard-container">
+    <h1>🏆 Leaderboard</h1>
+    <ul id="leaderboard"></ul>
+    <button onclick="window.location.href='index.html'">Play Again</button>
+  </div>
+  <script>
+    const score = localStorage.getItem("quizScore") || 0;
+    const user = JSON.parse(localStorage.getItem("quizUser"));
+    const leaderboard = JSON.parse(localStorage.getItem("quizLeaderboard")) || [];
+
+    leaderboard.push({ name: user.name, score: parseInt(score) });
+    leaderboard.sort((a, b) => b.score - a.score);
+    const top5 = leaderboard.slice(0, 5);
+
+    localStorage.setItem("quizLeaderboard", JSON.stringify(top5));
+
+    const list = document.getElementById("leaderboard");
+    top5.forEach((entry, i) => {
+      const li = document.createElement("li");
+      li.textContent = `${i + 1}. ${entry.name} - ${entry.score} pts`;
+      list.appendChild(li);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1>🎯 QUIZ LOGIN</h1>
+    <form id="loginForm">
+      <input type="text" placeholder="Name" id="name" required>
+      <input type="email" placeholder="Email" id="email" required>
+      <input type="text" placeholder="Department" id="department" required>
+      <input type="text" placeholder="Year" id="year" required>
+      <input type="text" placeholder="Section" id="section" required>
+      <input type="tel" placeholder="Phone Number" id="phone" required>
+      <button type="submit">Start Quiz</button>
+    </form>
+  </div>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const user = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        department: document.getElementById("department").value,
+        year: document.getElementById("year").value,
+        section: document.getElementById("section").value,
+        phone: document.getElementById("phone").value
+      };
+      localStorage.setItem("quizUser", JSON.stringify(user));
+      window.location.href = "task.html";
+    });
+  </script>
+</body>
+</html>

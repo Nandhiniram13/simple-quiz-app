@@ -1,0 +1,80 @@
+let currentQuiz = 0;
+let score = 0;
+let timer;
+let timeLeft = 15;
+
+const questionEl = document.getElementById("question");
+const timerEl = document.getElementById("timer");
+const answersEls = document.querySelectorAll(".answer");
+const a_text = document.getElementById("a_text");
+const b_text = document.getElementById("b_text");
+const c_text = document.getElementById("c_text");
+const d_text = document.getElementById("d_text");
+const submitBtn = document.getElementById("submit");
+
+loadQuiz();
+
+function loadQuiz() {
+  deselectAnswers();
+  resetTimer();
+  const current = quizData[currentQuiz];
+  questionEl.innerText = current.question;
+  a_text.innerText = current.a;
+  b_text.innerText = current.b;
+  c_text.innerText = current.c;
+  d_text.innerText = current.d;
+  startTimer();
+}
+
+function deselectAnswers() {
+  answersEls.forEach(el => el.checked = false);
+}
+
+function getSelected() {
+  let answer;
+  answersEls.forEach(el => {
+    if (el.checked) answer = el.id;
+  });
+  return answer;
+}
+
+submitBtn.addEventListener("click", () => {
+  clearInterval(timer);
+  const answer = getSelected();
+  if (answer) {
+    if (answer === quizData[currentQuiz].correct) {
+      score++;
+    }
+    nextQuestion();
+  } else {
+    alert("Please select an answer!");
+    startTimer();
+  }
+});
+
+function nextQuestion() {
+  currentQuiz++;
+  if (currentQuiz < quizData.length) {
+    loadQuiz();
+  } else {
+    localStorage.setItem("quizScore", score);
+    window.location.href = "result.html";
+  }
+}
+
+function startTimer() {
+  timeLeft = 15;
+  timerEl.textContent = `Time left: ${timeLeft}s`;
+  timer = setInterval(() => {
+    timeLeft--;
+    timerEl.textContent = `Time left: ${timeLeft}s`;
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      nextQuestion();
+    }
+  }, 1000);
+}
+
+function resetTimer() {
+  clearInterval(timer);
+}
